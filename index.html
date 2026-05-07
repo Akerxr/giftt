@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma Bassem | The Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --red: #ff4d4d; --green: #2ecc71; --dark: #050505; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        
+        body { 
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://wallpaperaccess.com/full/2566045.jpg'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: white; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(10, 10, 10, 0.95); border: 1px solid var(--gold);
+            padding: 40px; border-radius: 20px; text-align: center; width: 90%; max-width: 800px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15); position: relative; transition: 0.5s;
+        }
+
+        /* الصفحة 1: تسجيل الدخول */
+        .jana-header { font-size: 2rem; color: var(--gold); margin-bottom: 30px; }
+        input[type="password"] {
+            width: 80%; padding: 15px; border-radius: 10px; border: 1px solid var(--gold);
+            background: rgba(255,255,255,0.05); color: white; text-align: center; font-size: 1.2rem; margin-bottom: 25px; outline: none;
+        }
+        .btn-group { display: flex; gap: 15px; justify-content: center; }
+        .btn { padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 1rem; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-red { background: var(--red); color: white; }
+
+        /* التلميح */
+        #hint-modal {
+            display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #151515; border: 2px solid var(--gold); padding: 30px; border-radius: 15px;
+            z-index: 100; width: 300px; box-shadow: 0 0 100px #000;
+        }
+        .close-hint { position: absolute; top: 10px; right: 15px; cursor: pointer; color: var(--red); }
+
+        /* الصفحات المتعددة */
+        #page-2, #page-3, #page-4, #page-5 { display: none; opacity: 0; }
+        .profile-section { display: flex; align-items: center; gap: 40px; text-align: right; }
+        .user-img { width: 280px; height: 280px; border-radius: 20px; border: 2px solid var(--gold); object-fit: cover; }
+        
+        /* شاشة الهكر */
+        #terminal { background: #000; color: #00ff00; font-family: monospace; text-align: left; padding: 20px; height: 300px; overflow-y: hidden; border-radius: 10px; font-size: 0.9rem; margin-bottom: 20px; }
+        .hacked-msg { color: #00ff00; font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; display: none; }
+
+        /* الرسالة النهائية */
+        .final-msg { font-size: 1.6rem; line-height: 2; color: #fff; text-shadow: 0 0 10px var(--gold); }
+
+        @media (max-width: 700px) { .profile-section { flex-direction: column-reverse; text-align: center; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/3x0al8.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="page-1">
+        <h1 class="jana-header">SALMA BASSEM : WELCOME TO THE GAME</h1>
+        <input type="password" id="passInput" placeholder="خمني الباسورد؟">
+        <div class="btn-group">
+            <button class="btn btn-green" onclick="checkPass()">شاطره انك فاكره</button>
+            <button class="btn btn-red" onclick="showHint()">تلميح للباسورد</button>
+        </div>
+        <div id="hint-modal">
+            <i class="fas fa-times close-hint" onclick="closeHint()"></i>
+            <p>الباسورد يوم مميز بينا وبس كدا 😉</p>
+        </div>
+    </div>
+
+    <div class="container" id="page-2">
+        <div class="profile-section">
+            <div class="love-text" style="font-size: 1.5rem;">
+                <p>الواحد شاف بنات كتير وقليل بس مشافش حلويات كدا بصراحه ❤️✨</p>
+                <button class="btn btn-green" style="margin-top: 30px;" onclick="goToPage(3)">كملي</button>
+            </div>
+            <img src="https://files.catbox.moe/wfml6r.png" class="user-img">
+        </div>
+    </div>
+
+    <div class="container" id="page-3">
+        <h2 style="color: var(--gold); margin-bottom: 20px;">تقيمك للموقع هنا وأي رسالة فـ دماغك ابعتيها هنا</h2>
+        <form id="contact-form" action="https://formspree.io/f/mahmoudaker95gmail.com" method="POST">
+            <textarea name="message" id="userMsg" style="width: 100%; height: 150px; background: rgba(255,255,255,0.03); border: 1px solid var(--gold); border-radius: 12px; color: white; padding: 20px; resize: none; margin-bottom: 20px;" placeholder="اكتبي اللي في قلبك..." required></textarea>
+            <button type="submit" class="btn btn-green">إرسال الرسالة</button>
+        </form>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="goToPage(4)">كملي</button>
+        <div id="status" style="margin-top: 10px; color: var(--gold);"></div>
+    </div>
+
+    <div class="container" id="page-4">
+        <div id="terminal"></div>
+        <div class="hacked-msg" id="hackedMsg">تم الاختراق بنجاح ✅</div>
+        <button id="finalBtn" class="btn btn-green" style="display: none;" onclick="goToPage(5)">اضغطي عليا وشوفي الي اخترقته</button>
+    </div>
+
+    <div class="container" id="page-5">
+        <p class="final-msg">"والله كل المواقع والكلام ده ما يصف غلاوتك ف قلبي معرفش عملتيلي اي يبنت الجنيه عشان احبك كل ده"</p>
+        <div style="font-size: 3rem; margin-top: 20px;">❤️✨</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function checkPass() {
+            if(document.getElementById('passInput').value === "25-8-2024") {
+                music.play();
+                goToPage(2);
+            } else { alert("الباسورد غلط.. ركزي!"); }
+        }
+
+        function showHint() { document.getElementById('hint-modal').style.display = 'block'; }
+        function closeHint() { document.getElementById('hint-modal').style.display = 'none'; }
+
+        function goToPage(num) {
+            document.querySelectorAll('.container').forEach(c => { c.style.display = 'none'; c.style.opacity = '0'; });
+            const next = document.getElementById('page-' + num);
+            next.style.display = 'block';
+            setTimeout(() => next.style.opacity = '1', 50);
+            if(num === 4) startHacking();
+        }
+
+        function startHacking() {
+            const term = document.getElementById('terminal');
+            const codes = [
+                "> Initializing Exploit...", "> Bypassing Firewall...", "> Accessing Personal Memories...",
+                "> System Breach: 25-08-2024 found.", "> Extracting Heart_Data...", "> Decrypting Feelings...",
+                "> Status: SUCCESS", "> Redirecting to Secret Core..."
+            ];
+            let i = 0;
+            const interval = setInterval(() => {
+                term.innerHTML += codes[i] + "<br>";
+                i++;
+                if(i >= codes.length) {
+                    clearInterval(interval);
+                    document.getElementById('hackedMsg').style.display = 'block';
+                    document.getElementById('finalBtn').style.display = 'inline-block';
+                }
+            }, 800);
+        }
+
+        // إرسال الفورم للجيميل
+        const form = document.getElementById("contact-form");
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const status = document.getElementById("status");
+            status.innerHTML = "جاري الإرسال...";
+            fetch(e.target.action, {
+                method: 'POST', body: new FormData(e.target), headers: { 'Accept': 'application/json' }
+            }).then(() => { status.innerHTML = "وصلت بنجاح ❤️"; });
+        };
+    </script>
+</body>
+</html>
